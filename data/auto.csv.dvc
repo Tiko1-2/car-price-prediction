@@ -1,0 +1,5 @@
+outs:
+- md5: db74334e4ad99c21286233b7b29cf5ca
+  size: 5087203
+  hash: md5
+  path: auto.csv

@@ -154,3 +154,10 @@ xgboost==3.4.1
 yarl==1.25.1
 zc.lockfile==4.0
 zipp==4.1.0
+httpx==0.29.0
+ipykernel==7.4.0
+jupyter==1.1.1
+nbconvert==7.18.0
+nbformat==5.11.1
+pytest==9.2.0
+streamlit==1.68.0

@@ -1,0 +1,49 @@
+{
+  "version": "v1",
+  "trained": "2026-11-15",
+  "data": "data/raw/initial_60.csv (time-based 60% slice, dates 1960–2022)",
+  "train_size": 14386,
+  "test_size": 3597,
+  "target": "log1p(price)",
+  "algorithm": "HistGBR (tuned)",
+  "cv_R2": 0.9374115056352389,
+  "cv_MAE": 6953.08136376748,
+  "cv_MAPE": 85.66091091538439,
+  "params": {
+    "learning_rate": 0.1,
+    "max_depth": 5,
+    "max_iter": 300,
+    "min_samples_leaf": 30
+  },
+  "features_numeric": [
+    "mileage_km",
+    "power_kw",
+    "nr_seats",
+    "nr_doors",
+    "cylinders",
+    "cylinders_volume_cc",
+    "production_year",
+    "age",
+    "mileage_per_year",
+    "power_hp",
+    "equipment_comfort_count",
+    "equipment_entertainment_count",
+    "equipment_extra_count",
+    "equipment_safety_count",
+    "has_particle_filter",
+    "is_used",
+    "is_new",
+    "is_preregistered",
+    "had_accident",
+    "has_full_service_history",
+    "is_rental"
+  ],
+  "features_categorical": [
+    "make",
+    "body_type",
+    "transmission",
+    "drive_train",
+    "fuel_category"
+  ],
+  "random_state": 42
+}

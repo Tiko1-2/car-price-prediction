@@ -1,0 +1,54 @@
+stages:
+  train:
+    cmd: python src/train.py
+    deps:
+      - src/train.py
+      - src/features.py
+      - src/metrics.py
+      - src/storage.py
+      - data/raw/initial_60.csv
+    params:
+      - seed
+      - model.learning_rate
+      - model.max_depth
+      - model.max_iter
+      - model.min_samples_leaf
+    outs:
+      - models/model_v1.joblib
+      - models/reference_v1.joblib
+      - models/model_v1.json
+      - models/current.json
+
+  process:
+    cmd: python src/process_all.py
+    deps:
+      - src/process_all.py
+      - src/process_batch.py
+      - src/quality.py
+      - src/features.py
+      - src/monitoring.py
+      - src/storage.py
+      - models/model_v1.joblib
+      - models/reference_v1.joblib
+      - models/current.json
+      - data/incoming/batch_01.csv
+      - data/incoming/batch_02.csv
+      - data/incoming/batch_03.csv
+      - data/incoming/batch_04.csv
+      - data/incoming/batch_05.csv
+    params:
+      - monitoring.mae_limit_euro
+      - monitoring.anomaly_share
+    outs:
+      - db/app.db
+
+  test:
+    cmd: python -m pytest tests -q
+    deps:
+      - tests
+      - src
+      - api
+      - models/model_v1.joblib
+      - models/current.json
+    params:
+      - monitoring.mae_limit_euro

@@ -1,0 +1,36 @@
+# Параметры пайплайна: значения используются шагами dvc.yaml и фиксируются Git.
+seed: 42
+
+data:
+  raw: data/raw/initial_60.csv
+  incoming: data/incoming
+  batches: [batch_01, batch_02, batch_03, batch_04, batch_05]
+
+train:
+  test_size: 0.2
+  stratify_bins: 10
+  cv_folds: 5
+  target: log_price
+
+model:
+  algorithm: HistGradientBoostingRegressor
+  learning_rate: 0.1
+  max_depth: 5
+  max_iter: 300
+  min_samples_leaf: 20
+
+quality:
+  price_min: 100
+  price_max: 10000000
+  mileage_max: 500000
+  registration_year_min: 1950
+  power_kw_min: 1
+  power_kw_max: 2000
+
+monitoring:
+  mae_limit_euro: 11000
+  mape_growth_pp: 3.0
+  psi_attention: 0.1
+  psi_alarm: 0.25
+  consecutive_batches: 2
+  anomaly_share: 0.2
